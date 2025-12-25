@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>گنجینه‌ی اسرارآمیز | بازی ماجراجویی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --accent: #ffd166;
+            --success: #06d6a0;
+            --danger: #ef476f;
+            --escape: #9d4edd;
+            --text: #f1faee;
+            --coin: #FFD700;
+            --telegram: #0088cc;
+            --shop: #7b2cbf;
+            --star: #FFD700;
+            --crackah: #ff8e00;
+            --police-blue: #0066cc;
+            --detective: #8B4513;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* صفحه شروع */
+        .start-screen {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f3460, #1a1a2e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .start-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .game-title {
+            font-size: 36px;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--accent), var(--escape), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            letter-spacing: -0.5px;
+        }
+        
+        .game-subtitle {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            color: var(--secondary);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        
+        /* دکمه‌های منو اصلی */
+        .main-menu-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .main-menu-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px 15px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            min-height: 110px;
+            justify-content: center;
+        }
+        
+        .main-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .main-menu-btn i {
+            font-size: 28px;
+        }
+        
+        /* مودال‌ها */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: modalFadeIn 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #0f3460, #1a1a2e);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            animation: modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin: 20px 0;
+        }
+        
+        @keyframes modalSlideIn {
+            from { transform: translateY(-60px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        
+        /* فروشگاه */
+        .shop-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .shop-section-title {
+            font-size: 22px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .emojis-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .powers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .shop-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-height: 140px;
+            justify-content: center;
+        }
+        
+        .shop-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--shop);
+            box-shadow: 0 10px 25px rgba(123, 44, 191, 0.3);
+        }
+        
+        .shop-item.selected {
+            border-color: var(--accent);
+            background: rgba(255, 209, 102, 0.15);
+            box-shadow: 0 0 30px rgba(255, 209, 102, 0.4);
+        }
+        
+        .shop-item.owned:not(.selected):hover {
+            border-color: var(--success);
+        }
+        
+        .shop-item.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .item-icon {
+            font-size: 32px;
+            margin-bottom: 5px;
+            display: block;
+            transition: transform 0.3s;
+        }
+        
+        .shop-item:hover .item-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .item-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .item-desc {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .item-price {
+            background: rgba(255, 215, 0, 0.15);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            display: inline-block;
+            border: 1px solid var(--coin);
+            margin-top: auto;
+        }
+        
+        .owned-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--success);
+            color: white;
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 10px;
+            z-index: 2;
+        }
+        
+        /* صفحه بازی */
+        .game-container {
+            display: none;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 15px;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* منوی بازی */
+        .menu-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 14px 8px;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            min-height: 55px;
+            text-align: center;
+        }
+        
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-header {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .player-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            background: linear-gradient(45deg, var(--primary), var(--escape));
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 107, 107, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* صفحه بازی */
+        .game-board-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .game-board {
+            display: grid;
+            gap: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .cell {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 600px) {
+            .cell {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .cell {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+        
+        .cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            z-index: 1;
+        }
+        
+        .cell:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.08) translateZ(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* دکمه‌های کنترلی */
+        .control-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .control-btn {
+            padding: 15px 10px;
+            border: none;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            min-height: 85px;
+            justify-content: center;
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .control-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .btn-hint {
+            background: linear-gradient(45deg, #5d5fef, #8b5cf6);
+            color: white;
+        }
+        
+        .btn-power {
+            background: linear-gradient(45deg, var(--success), #0acb9d);
+            color: white;
+        }
+        
+        .btn-pause {
+            background: linear-gradient(45deg, var(--primary), #ff8e8e);
+            color: white;
+        }
+        
+        .btn-restart {
+            background: linear-gradient(45deg, #FFA500, #FF8C00);
+            color: white;
+        }
+        
+        /* تایمر */
+        .timer-box {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 350px;
+            margin-top: 15px;
+        }
+        
+        .timer {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent);
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
+            animation: timerPulse 2s infinite;
+        }
+        
+        @keyframes timerPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* پاپ‌آپ اطلاع‌رسانی */
+        .popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            border-right: 5px solid var(--success);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            z-index: 3000;
+            display: none;
+            animation: slideInRight 0.5s ease, fadeOut 0.5s ease 2.5s forwards;
+            max-width: 350px;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        /* هایلایت خانه‌های مجاور */
+        .cell.highlight {
+            background: rgba(78, 205, 196, 0.6);
+            animation: highlightGlow 1.5s infinite alternate, cellBounce 0.5s ease;
+            cursor: pointer;
+        }
+        
+        @keyframes highlightGlow {
+            0% { 
+                box-shadow: 0 0 15px rgba(78, 205, 196, 0.5),
+                           inset 0 0 15px rgba(78, 205, 196, 0.3);
+                transform: scale(1);
+            }
+            100% { 
+                box-shadow: 0 0 25px rgba(78, 205, 196, 0.8),
+                           inset 0 0 20px rgba(78, 205, 196, 0.5);
+                transform: scale(1.08);
+            }
+        }
+        
+        /* استایل‌های المان‌های بازی */
+        .cell.player {
+            background: rgba(78, 205, 196, 0.5);
+            border: 3px solid var(--secondary);
+            animation: playerGlow 2s infinite;
+        }
+        
+        .cell.thief {
+            background: rgba(255, 69, 0, 0.5);
+            border: 3px solid var(--primary);
+            animation: thiefPulse 1.5s infinite;
+        }
+        
+        .cell.police {
+            background: rgba(65, 105, 225, 0.5);
+            border: 3px solid #4169E1;
+        }
+        
+        .cell.police-moving {
+            background: rgba(0, 102, 204, 0.7);
+            border: 3px solid var(--police-blue);
+            animation: policeSiren 0.5s infinite alternate;
+        }
+        
+        @keyframes policeSiren {
+            0% { 
+                background: rgba(0, 102, 204, 0.7);
+                box-shadow: 0 0 10px rgba(0, 102, 204, 0.5);
+            }
+            100% { 
+                background: rgba(0, 51, 153, 0.9);
+                box-shadow: 0 0 20px rgba(0, 102, 204, 0.8);
+            }
+        }
+        
+        .cell.detective {
+            background: rgba(139, 69, 19, 0.7);
+            border: 3px solid var(--detective);
+            animation: detectivePulse 2s infinite;
+        }
+        
+        @keyframes detectivePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .cell.treasure {
+            background: rgba(255, 215, 102, 0.5);
+            border: 3px solid var(--accent);
+            animation: treasureSpin 3s infinite linear;
+        }
+        
+        .cell.trap {
+            background: rgba(239, 71, 111, 0.5);
+            border: 3px solid var(--danger);
+            animation: trapBlink 1s infinite;
+        }
+        
+        .cell.exit {
+            background: rgba(157, 78, 221, 0.5);
+            border: 3px solid var(--escape);
+            animation: exitPulse 2s infinite;
+        }
+        
+        .cell.wall {
+            background: rgba(128, 128, 128, 0.8);
+            border: 3px solid #666;
+            cursor: not-allowed;
+        }
+        
+        /* سازنده */
+        .creator-info {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, var(--telegram), #0088cc);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .telegram-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.4);
+        }
+        
+        /* اسکرول‌بار زیبا */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--primary), var(--escape));
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, var(--escape), var(--primary));
+        }
+        
+        /* انیمیشن‌های ویژه */
+        @keyframes cellBounce {
+            0% { transform: scale(0.8); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes playerGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(78, 205, 196, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(78, 205, 196, 0.8); }
+        }
+        
+        @keyframes thiefPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes treasureSpin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        @keyframes trapBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes exitPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(157, 78, 221, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(157, 78, 221, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(157, 78, 221, 0); }
+        }
+        
+        /* قدرت‌های فعال */
+        .active-power {
+            background: var(--accent);
+            color: var(--dark);
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin: 3px;
+        }
+        
+        /* رسپانسیو */
+        @media (max-width: 768px) {
+            .main-menu-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .emojis-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .powers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .control-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .cell {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .cell {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            
+            .emojis-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .main-menu-btn {
+                padding: 20px 10px;
+                min-height: 95px;
+            }
+        }
+        
+        /* بار پیشرفت */
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--success));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحه شروع -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-container">
+            <h1 class="game-title">گنجینه‌ی اسرارآمیز</h1>
+            <p class="game-subtitle">کشف کنید، فرار کنید، پیروز شوید!</p>
+            
+            <div class="main-menu-buttons">
+                <button class="main-menu-btn" id="singlePlayerBtn">
+                    <i class="fas fa-user"></i>
+                    <span>بازی تک‌نفره</span>
+                </button>
+                
+                <button class="main-menu-btn" id="freePlayBtn">
+                    <i class="fas fa-infinity"></i>
+                    <span>حالت آزاد</span>
+                </button>
+                
+                <button class="main-menu-btn" id="shopBtn">
+                    <i class="fas fa-store"></i>
+                    <span>فروشگاه</span>
+                </button>
+                
+                <button class="main-menu-btn" id="helpBtn">
+                    <i class="fas fa-question-circle"></i>
+                    <span>راهنما</span>
+                </button>
+            </div>
+            
+            <div id="playerSetup" style="display: none; margin-top: 30px;">
+                <div class="input-group">
+                    <label for="playerName" style="display: block; text-align: right; margin-bottom: 10px; color: var(--secondary); font-weight: 600;">نام بازیکن:</label>
+                    <input type="text" id="playerName" placeholder="اسم خود را وارد کنید..." value="ماجراجو" style="width: 100%; padding: 15px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; color: white; font-size: 16px;">
+                </div>
+                
+                <button class="btn-start" id="startGameBtn" style="margin-top: 25px; width: 100%; padding: 18px; background: linear-gradient(45deg, var(--primary), var(--escape)); color: white; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; transition: all 0.3s;">
+                    🚀 شروع ماجراجویی
+                </button>
+            </div>
+            
+            <div class="creator-info">
+                <p style="color: rgba(255,255,255,0.8); margin-bottom: 15px;">برای بازی‌های بیشتر</p>
+                <a href="https://t.me/koygame_bot" class="telegram-link" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    <span>@koygame_bot</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحه بازی -->
+    <div class="game-container" id="gameContainer">
+        <div class="menu-buttons">
+            <button class="menu-btn" id="gameTelegramBtn">
+                <i class="fab fa-telegram"></i>
+                <span>تلگرام</span>
+            </button>
+            
+            <button class="menu-btn" id="gameShopBtn">
+                <i class="fas fa-store"></i>
+                <span>فروشگاه</span>
+            </button>
+            
+            <button class="menu-btn" id="gameLevelsBtn">
+                <i class="fas fa-list-ol"></i>
+                <span>مراحل</span>
+            </button>
+            
+            <button class="menu-btn" id="gameBackBtn">
+                <i class="fas fa-home"></i>
+                <span>منوی اصلی</span>
+            </button>
+        </div>
+        
+        <header class="game-header">
+            <div class="player-info">
+                <div class="player-avatar" id="playerAvatar">🧔</div>
+                <div class="player-details">
+                    <h2 id="playerNameDisplay" style="color: var(--accent); font-size: 22px; margin-bottom: 8px;">ماجراجو</h2>
+                    <div class="coin-display" id="coinDisplay" style="display: inline-flex; align-items: center; gap: 10px; background: rgba(255,215,0,0.15); padding: 10px 20px; border-radius: 25px; border: 2px solid var(--coin); font-size: 18px;">
+                        <span>🪙</span>
+                        <span id="coinCount">100</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-phase" id="gamePhase" style="text-align: center; padding: 15px; background: rgba(78,205,196,0.2); border-radius: 12px; border: 2px solid var(--secondary); margin-bottom: 20px;">
+                <div class="phase-title" id="phaseTitle" style="font-size: 18px; color: var(--secondary); font-weight: bold; margin-bottom: 5px;">🔍 جستجو</div>
+                <div class="phase-desc" id="phaseDesc" style="font-size: 14px; opacity: 0.9;">گنج را پیدا کنید</div>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span class="stat-value" id="currentLevel" style="font-size: 24px; font-weight: bold; color: var(--success); display: block;">1</span>
+                    <span>مرحله</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="currentScore" style="font-size: 24px; font-weight: bold; color: var(--success); display: block;">0</span>
+                    <span>امتیاز</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="movesLeft" style="font-size: 24px; font-weight: bold; color: var(--success); display: block;">20</span>
+                    <span>حرکت</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="enemyCount" style="font-size: 24px; font-weight: bold; color: var(--success); display: block;">0</span>
+                    <span>دشمن</span>
+                </div>
+            </div>
+            
+            <!-- قدرت‌های فعال -->
+            <div id="activePowers" style="margin-top: 15px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; display: none;">
+                <!-- قدرت‌های فعال با JS اضافه می‌شوند -->
+            </div>
+        </header>
+        
+        <main class="game-area">
+            <div class="game-board-container">
+                <div class="game-board" id="gameBoard"></div>
+                
+                <div class="timer-box">
+                    <div class="timer" id="gameTimer">03:00</div>
+                </div>
+            </div>
+            
+            <div class="control-buttons">
+                <button class="control-btn btn-hint" id="hintBtn" style="background: linear-gradient(45deg, #5d5fef, #8b5cf6); color: white;">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>نکته (۱۰🪙)</span>
+                </button>
+                
+                <button class="control-btn btn-power" id="powerBtn" style="background: linear-gradient(45deg, var(--success), #0acb9d); color: white;">
+                    <i class="fas fa-bolt"></i>
+                    <span>زمان (۵۰🪙)</span>
+                </button>
+                
+                <button class="control-btn btn-pause" id="pauseBtn" style="background: linear-gradient(45deg, var(--primary), #ff8e8e); color: white;">
+                    <i class="fas fa-pause"></i>
+                    <span>مکث</span>
+                </button>
+                
+                <button class="control-btn btn-restart" id="restartBtn" style="background: linear-gradient(45deg, #FFA500, #FF8C00); color: white;">
+                    <i class="fas fa-redo"></i>
+                    <span>شروع مجدد</span>
+                </button>
+            </div>
+        </main>
+    </div>
+    
+    <!-- مودال فروشگاه -->
+    <div class="modal" id="shopModal">
+        <div class="modal-content">
+            <div class="modal-close" id="closeShopModal" style="position: absolute; top: 15px; left: 15px; background: var(--danger); color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; font-weight: bold;">×</div>
+            
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 28px; font-weight: 900; color: var(--accent); margin-bottom: 15px;">🛒 فروشگاه</div>
+                
+                <div class="coin-display" style="margin: 0 auto 20px; width: fit-content; padding: 10px 20px;">
+                    <span>🪙</span>
+                    <span id="shopCoinCount">100</span>
+                </div>
+                
+                <div class="shop-sections">
+                    <!-- بخش ایموجی‌های اصلی -->
+                    <div>
+                        <div class="shop-section-title">🎭 شخصیت‌ها</div>
+                        <div class="emojis-grid" id="emojisGrid">
+                            <!-- ایموجی‌ها با JavaScript اضافه می‌شوند -->
+                        </div>
+                    </div>
+                    
+                    <!-- بخش ایموجی‌های حالت تعقیب -->
+                    <div>
+                        <div class="shop-section-title">🏃 ایموجی‌های تعقیب</div>
+                        <div class="emojis-grid" id="chaseEmojisGrid">
+                            <!-- ایموجی‌های تعقیب با JavaScript اضافه می‌شوند -->
+                        </div>
+                    </div>
+                    
+                    <!-- بخش قدرت‌های ویژه -->
+                    <div>
+                        <div class="shop-section-title">⚡ قدرت‌های ویژه</div>
+                        <div class="powers-grid" id="powersGrid">
+                            <!-- قدرت‌ها با JavaScript اضافه می‌شوند -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div style="font-size: 13px; color: rgba(255,255,255,0.7); text-align: center;">
+                        💡 قدرت‌ها فقط برای مرحله فعلی فعال هستند
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- مودال راهنما -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-close" id="closeHelpModal" style="position: absolute; top: 15px; left: 15px; background: var(--danger); color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; font-weight: bold;">×</div>
+            
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 28px; font-weight: 900; color: var(--accent); margin-bottom: 20px;">📖 راهنمای بازی</div>
+                
+                <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 20px; margin-bottom: 20px;">
+                    <h3 style="color: var(--secondary); margin-bottom: 15px; text-align: right;">هدف بازی:</h3>
+                    <p style="line-height: 1.8; text-align: right; margin-bottom: 15px;">
+                        ۱. گنج (💰) را در مرحله جستجو پیدا کنید<br>
+                        ۲. از پلیس‌ها (👮) و کارآگاه (🕵️) در مرحله فرار دوری کنید<br>
+                        ۳. به خروجی (🚪) برسید و برنده شوید
+                    </p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 20px; margin-bottom: 20px;">
+                    <h3 style="color: var(--secondary); margin-bottom: 15px; text-align: right;">کنترل‌ها:</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; text-align: right;">
+                        <div>
+                            <div style="font-weight: bold; color: var(--accent);">کلیک ماوس</div>
+                            <div style="font-size: 14px; opacity: 0.9;">روی خانه‌های مجاور برای حرکت</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: bold; color: var(--accent);">کلیدهای WASD</div>
+                            <div style="font-size: 14px; opacity: 0.9;">برای حرکت در چهار جهت</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: bold; color: var(--accent);">Space</div>
+                            <div style="font-size: 14px; opacity: 0.9;">مکث/ادامه بازی</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: bold; color: var(--accent);">H</div>
+                            <div style="font-size: 14px; opacity: 0.9;">استفاده از نکته</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.05); border-radius: 15px; padding: 20px;">
+                    <h3 style="color: var(--secondary); margin-bottom: 15px; text-align: right;">فروشگاه:</h3>
+                    <ul style="text-align: right; line-height: 1.8; padding-right: 20px;">
+                        <li><strong>ایموجی‌ها:</strong> ۱۳ شخصیت مختلف برای بازی</li>
+                        <li><strong>ایموجی‌های تعقیب:</strong> ۴ ایموجی مخصوص حالت فرار</li>
+                        <li><strong>دیوارشکن:</strong> یکبار از دیوار عبور کنید</li>
+                        <li><strong>چشم عقاب:</strong> ۳ حرکت دورتر را ببینید</li>
+                        <li><strong>اسب تروا:</strong> یک پلیس را به خدمت بگیرید!</li>
+                        <li><strong>تله مخفی:</strong> تله برای پلیس بگذارید</li>
+                        <li><strong>کراکاه:</strong> مخفی‌سازی از دشمنان</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 15px; background: rgba(255, 209, 102, 0.1); border-radius: 12px; border: 2px solid var(--accent);">
+                    <div style="font-size: 16px; font-weight: bold; color: var(--accent);">
+                        برای بازی‌های بیشتر و جدیدتر
+                    </div>
+                    <a href="https://t.me/koygame_bot" style="display: inline-flex; align-items: center; gap: 10px; color: var(--telegram); text-decoration: none; margin-top: 10px; font-weight: bold;" target="_blank">
+                        <i class="fab fa-telegram"></i>
+                        <span>@koygame_bot</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- مودال مراحل -->
+    <div class="modal" id="levelsModal">
+        <div class="modal-content">
+            <div class="modal-close" id="closeLevelsModal" style="position: absolute; top: 15px; left: 15px; background: var(--danger); color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; font-weight: bold;">×</div>
+            
+            <div style="text-align: center; padding: 20px;">
+                <div style="font-size: 28px; font-weight: 900; color: var(--accent); margin-bottom: 20px;">🗺️ انتخاب مرحله</div>
+                
+                <div id="levelsGrid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 25px;">
+                    <!-- مراحل با JavaScript اضافه می‌شوند -->
+                </div>
+                
+                <button id="backToGameBtn" style="background: linear-gradient(45deg, #6c757d, #495057); border: none; border-radius: 12px; padding: 15px 30px; color: white; font-size: 16px; cursor: pointer; transition: all 0.3s; width: 100%; font-weight: 600;">
+                    <i class="fas fa-arrow-right"></i>
+                    بازگشت به بازی
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- پاپ‌آپ اطلاع‌رسانی -->
+    <div class="popup" id="notificationPopup"></div>
+
+    <script>
+        // ==================== متغیرهای اصلی بازی ====================
+        const GameState = {
+            gameMode: 'single', // single, free
+            playerName: 'ماجراجو',
+            playerEmoji: '🧔',
+            selectedEmoji: '🧔',
+            chaseEmoji: '🦹', // ایموجی حالت تعقیب
+            
+            // ایموجی‌های خریداری شده
+            ownedEmojis: ['🧔', '👩'],
+            ownedChaseEmojis: ['🦹'],
+            
+            // قدرت‌های فعال
+            activePowers: {
+                crackah: {active: false, moves: 0},
+                wallBreaker: false,
+                eagleEye: false,
+                trojanHorse: false,
+                hiddenTrap: false
+            },
+            
+            // کارآگاه
+            detective: null,
+            detectiveTimer: null,
+            detectiveWaitTime: 3, // 3 ثانیه در هر خانه
+            
+            // حالت آزاد
+            freeplay: {
+                active: false,
+                highScore: 0,
+                stage: 1
+            },
+            
+            // پیشرفت بازی
+            level: 1,
+            score: 0,
+            coins: 100,
+            gameActive: false,
+            isPaused: false,
+            currentPhase: 'search', // search, escape
+            moves: 0,
+            
+            // موقعیت‌ها
+            playerPos: {x: 0, y: 0},
+            treasurePos: null,
+            exitPos: null,
+            policePositions: [],
+            walls: [],
+            traps: [],
+            revealedCells: [],
+            
+            // تنظیمات مرحله
+            gridSize: 5,
+            levelConfig: null,
+            isThief: false,
+            
+            // زمان
+            gameTime: 180,
+            currentTime: 180,
+            gameTimer: null,
+            policeMoveTimer: null,
+            detectiveMoveTimer: null,
+            
+            // پیشرفت
+            unlockedLevels: 1,
+            levelStars: {}
+        };
+        
+        // ==================== ایموجی‌های اصلی (۱۳ عدد) ====================
+        const EMOJIS = [
+            { id: 'male', emoji: '🧔', name: 'مرد ماجراجو', price: 0, default: true },
+            { id: 'female', emoji: '👩', name: 'زن ماجراجو', price: 0, default: true },
+            { id: 'hero', emoji: '🦸', name: 'قهرمان', price: 50 },
+            { id: 'ninja', emoji: '🥷', name: 'نینجا', price: 75 },
+            { id: 'wizard', emoji: '🧙', name: 'جادوگر', price: 100 },
+            { id: 'pirate', emoji: '🏴‍☠️', name: 'دزد دریایی', price: 125 },
+            { id: 'astronaut', emoji: '🧑‍🚀', name: 'فضانورد', price: 150 },
+            { id: 'detective', emoji: '🕵️', name: 'کارآگاه', price: 175 },
+            { id: 'superhero', emoji: '🦸‍♂️', name: 'سوپر قهرمان', price: 200 },
+            { id: 'robot', emoji: '🤖', name: 'ربات', price: 250 },
+            { id: 'alien', emoji: '👽', name: 'موجود فضایی', price: 300 },
+            { id: 'king', emoji: '🤴', name: 'شاه', price: 500 },
+            { id: 'queen', emoji: '👸', name: 'ملکه', price: 500 }
+        ];
+        
+        // ==================== ایموجی‌های حالت تعقیب ====================
+        const CHASE_EMOJIS = [
+            { id: 'thief', emoji: '🦹', name: 'دزد', price: 0, default: true },
+            { id: 'ghost', emoji: '👻', name: 'شبح', price: 100 },
+            { id: 'ninja_chase', emoji: '🥷', name: 'نینجای فرار', price: 150 },
+            { id: 'speed', emoji: '⚡', name: 'سرعت', price: 200 }
+        ];
+        
+        // ==================== قدرت‌های ویژه ====================
+        const POWERS = [
+            { id: 'wallBreaker', emoji: '⛏️', name: 'دیوارشکن', desc: 'یکبار از دیوار عبور کنید', price: 300, color: '#3399ff' },
+            { id: 'eagleEye', emoji: '👁️', name: 'چشم عقاب', desc: '۳ حرکت دورتر را ببینید', price: 250, color: 'var(--accent)' },
+            { id: 'trojanHorse', emoji: '🐎', name: 'اسب تروا', desc: 'یک پلیس را به خدمت بگیرید!', price: 400, color: '#9966ff' },
+            { id: 'hiddenTrap', emoji: '🕳️', name: 'تله مخفی', desc: 'تله برای پلیس بگذارید', price: 180, color: 'var(--danger)' },
+            { id: 'crackah', emoji: '👻', name: 'کراکاه', desc: 'مخفی‌سازی از دشمنان', price: 150, color: 'var(--crackah)' }
+        ];
+        
+        // ==================== مراحل بازی (۳۰ مرحله) ====================
+        const LEVELS = Array.from({length: 30}, (_, i) => {
+            const levelNum = i + 1;
+            // افزایش تدریجی اندازه صفحه از 5x5 تا 9x9
+            let grid = 5 + Math.floor(levelNum / 7.5); // 5 + (level/7.5)
+            if (grid > 9) grid = 9;
+            
+            let police = Math.floor(levelNum / 2);
+            if (police > 8) police = 8;
+            
+            let walls = Math.floor(levelNum / 1.5);
+            if (walls > 15) walls = 15;
+            
+            let traps = Math.floor(levelNum / 1.5);
+            if (traps > 12) traps = 12;
+            
+            // اضافه شدن کارآگاه از مرحله ۱۰ به بعد
+            const hasDetective = levelNum >= 10;
+            
+            const difficulty = levelNum < 10 ? 'easy' : levelNum < 20 ? 'medium' : 'hard';
+            
+            return {
+                id: levelNum,
+                name: `مرحله ${levelNum}`,
+                gridSize: grid,
+                policeCount: police,
+                detective: hasDetective,
+                walls: walls,
+                traps: traps,
+                time: 180 - Math.floor(levelNum / 2) * 5,
+                moves: 15 + Math.floor(levelNum / 1.5),
+                coinReward: 50 + (levelNum * 15),
+                difficulty: difficulty,
+                policeSpeed: 1000 + (Math.max(0, 15 - levelNum) * 150)
+            };
+        });
+        
+        // ==================== توابع اصلی بازی ====================
+        
+        // تابع تولید جهان بازی
+        function generateGameWorld() {
+            let levelConfig;
+            
+            if (GameState.freeplay.active) {
+                const stage = GameState.freeplay.stage;
+                levelConfig = {
+                    id: stage,
+                    name: `مرحله ${stage}`,
+                    gridSize: 5 + Math.floor(stage / 7.5),
+                    policeCount: Math.floor(stage / 2),
+                    detective: stage >= 10,
+                    walls: Math.floor(stage / 2),
+                    traps: Math.floor(stage / 2),
+                    time: 180,
+                    moves: 15 + Math.floor(stage / 2),
+                    coinReward: 20 + (stage * 5),
+                    difficulty: stage < 6 ? 'easy' : stage < 12 ? 'medium' : 'hard',
+                    policeSpeed: 1000 + (Math.max(0, 10 - stage) * 200)
+                };
+                levelConfig.gridSize = Math.min(9, levelConfig.gridSize);
+            } else {
+                levelConfig = LEVELS[GameState.level - 1] || LEVELS[0];
+            }
+            
+            GameState.levelConfig = levelConfig;
+            GameState.gridSize = levelConfig.gridSize;
+            GameState.gameTime = levelConfig.time;
+            GameState.currentTime = levelConfig.time;
+            
+            // بازنشانی موقعیت‌ها
+            GameState.playerPos = {x: 0, y: 0};
+            GameState.treasurePos = null;
+            GameState.exitPos = null;
+            GameState.policePositions = [];
+            GameState.detective = null;
+            GameState.walls = [];
+            GameState.traps = [];
+            GameState.revealedCells = [];
+            GameState.moves = 0;
+            GameState.score = 0;
+            GameState.currentPhase = 'search';
+            GameState.isThief = false;
+            
+            // ریست قدرت‌ها
+            GameState.activePowers = {
+                crackah: {active: false, moves: 0},
+                wallBreaker: false,
+                eagleEye: false,
+                trojanHorse: false,
+                hiddenTrap: false
+            };
+            
+            // تولید گنج
+            do {
+                GameState.treasurePos = {
+                    x: Math.floor(Math.random() * GameState.gridSize),
+                    y: Math.floor(Math.random() * GameState.gridSize)
+                };
+            } while (GameState.treasurePos.x === 0 && GameState.treasurePos.y === 0);
+            
+            // تولید دیوارها
+            for (let i = 0; i < levelConfig.walls; i++) {
+                let wall;
+                do {
+                    wall = {
+                        x: Math.floor(Math.random() * GameState.gridSize),
+                        y: Math.floor(Math.random() * GameState.gridSize)
+                    };
+                } while ((wall.x === 0 && wall.y === 0) ||
+                        (GameState.treasurePos && wall.x === GameState.treasurePos.x && wall.y === GameState.treasurePos.y));
+                
+                GameState.walls.push(wall);
+            }
+            
+            // تولید تله‌ها
+            for (let i = 0; i < levelConfig.traps; i++) {
+                let trap;
+                do {
+                    trap = {
+                        x: Math.floor(Math.random() * GameState.gridSize),
+                        y: Math.floor(Math.random() * GameState.gridSize)
+                    };
+                } while ((trap.x === 0 && trap.y === 0) ||
+                        (GameState.treasurePos && trap.x === GameState.treasurePos.x && trap.y === GameState.treasurePos.y) ||
+                        isWall(trap));
+                
+                GameState.traps.push(trap);
+            }
+            
+            // تولید پلیس‌ها
+            for (let i = 0; i < levelConfig.policeCount; i++) {
+                let police;
+                do {
+                    police = {
+                        x: Math.floor(Math.random() * GameState.gridSize),
+                        y: Math.floor(Math.random() * GameState.gridSize),
+                        id: i,
+                        isTrojan: false
+                    };
+                } while ((police.x === 0 && police.y === 0) ||
+                        (GameState.treasurePos && police.x === GameState.treasurePos.x && police.y === GameState.treasurePos.y) ||
+                        isWall(police) ||
+                        isTrap(police));
+                
+                GameState.policePositions.push(police);
+            }
+            
+            // تولید کارآگاه اگر مرحله شامل آن باشد
+            if (levelConfig.detective) {
+                let detective;
+                do {
+                    detective = {
+                        x: Math.floor(Math.random() * GameState.gridSize),
+                        y: Math.floor(Math.random() * GameState.gridSize),
+                        waitTime: 0,
+                        isWaiting: false
+                    };
+                } while ((detective.x === 0 && detective.y === 0) ||
+                        (GameState.treasurePos && detective.x === GameState.treasurePos.x && detective.y === GameState.treasurePos.y) ||
+                        isWall(detective) ||
+                        isTrap(detective) ||
+                        isPolice(detective));
+                
+                GameState.detective = detective;
+            }
+            
+            updateDisplay();
+            updateActivePowers();
+            return true;
+        }
+        
+        // تابع شروع حرکت دشمنان
+        function startEnemyMovement() {
+            // متوقف کردن تایمرهای قبلی
+            if (GameState.policeMoveTimer) clearInterval(GameState.policeMoveTimer);
+            if (GameState.detectiveMoveTimer) clearInterval(GameState.detectiveMoveTimer);
+            
+            // حرکت پلیس‌ها
+            GameState.policeMoveTimer = setInterval(() => {
+                if (GameState.gameActive && !GameState.isPaused && GameState.currentPhase === 'escape') {
+                    movePolice();
+                }
+            }, GameState.levelConfig.policeSpeed);
+            
+            // حرکت کارآگاه
+            if (GameState.detective) {
+                GameState.detectiveMoveTimer = setInterval(() => {
+                    if (GameState.gameActive && !GameState.isPaused && GameState.currentPhase === 'escape') {
+                        moveDetective();
+                    }
+                }, 1000); // هر ثانیه بررسی کن
+            }
+        }
+        
+        // تابع حرکت پلیس‌ها
+        function movePolice() {
+            if (GameState.currentPhase !== 'escape') return;
+            
+            const movingPolice = [];
+            
+            GameState.policePositions.forEach(police => {
+                if (police.isTrojan) return;
+                
+                const directions = [
+                    {dx: 1, dy: 0},
+                    {dx: -1, dy: 0},
+                    {dx: 0, dy: 1},
+                    {dx: 0, dy: -1}
+                ];
+                
+                if (Math.random() < 0.3) {
+                    const randomDir = directions[Math.floor(Math.random() * directions.length)];
+                    const newX = police.x + randomDir.dx;
+                    const newY = police.y + randomDir.dy;
+                    
+                    if (isValidMove(police, newX, newY)) {
+                        movingPolice.push({x: police.x, y: police.y});
+                        police.x = newX;
+                        police.y = newY;
+                        movingPolice.push({x: police.x, y: police.y});
+                        return;
+                    }
+                }
+                
+                let bestDir = null;
+                let minDistance = Infinity;
+                
+                directions.forEach(dir => {
+                    const newX = police.x + dir.dx;
+                    const newY = police.y + dir.dy;
+                    
+                    if (isValidMove(police, newX, newY)) {
+                        const distance = Math.abs(newX - GameState.playerPos.x) + Math.abs(newY - GameState.playerPos.y);
+                        if (distance < minDistance) {
+                            minDistance = distance;
+                            bestDir = dir;
+                        }
+                    }
+                });
+                
+                if (bestDir) {
+                    movingPolice.push({x: police.x, y: police.y});
+                    police.x += bestDir.dx;
+                    police.y += bestDir.dy;
+                    movingPolice.push({x: police.x, y: police.y});
+                }
+            });
+            
+            applyPoliceSirenEffect(movingPolice);
+            
+            // بررسی برخورد با پلیس
+            if (!GameState.activePowers.crackah.active && !GameState.activePowers.trojanHorse && isPolice(GameState.playerPos)) {
+                endGame(false);
+            }
+            
+            renderBoard();
+        }
+        
+        // تابع حرکت کارآگاه
+        function moveDetective() {
+            if (!GameState.detective || GameState.currentPhase !== 'escape') return;
+            
+            // اگر کارآگاه در حال انتظار است
+            if (GameState.detective.isWaiting) {
+                GameState.detective.waitTime--;
+                if (GameState.detective.waitTime <= 0) {
+                    GameState.detective.isWaiting = false;
+                }
+                return;
+            }
+            
+            // حرکت مستقیم به سمت بازیکن
+            const dx = GameState.playerPos.x - GameState.detective.x;
+            const dy = GameState.playerPos.y - GameState.detective.y;
+            
+            let moveX = 0;
+            let moveY = 0;
+            
+            if (Math.abs(dx) > Math.abs(dy)) {
+                moveX = dx > 0 ? 1 : -1;
+            } else {
+                moveY = dy > 0 ? 1 : -1;
+            }
+            
+            const newX = GameState.detective.x + moveX;
+            const newY = GameState.detective.y + moveY;
+            
+            if (isValidDetectiveMove(newX, newY)) {
+                GameState.detective.x = newX;
+                GameState.detective.y = newY;
+                
+                // شروع انتظار ۳ ثانیه‌ای
+                GameState.detective.isWaiting = true;
+                GameState.detective.waitTime = GameState.detectiveWaitTime;
+            }
+            
+            // بررسی برخورد با کارآگاه
+            if (GameState.detective.x === GameState.playerPos.x && GameState.detective.y === GameState.playerPos.y) {
+                endGame(false);
+            }
+            
+            renderBoard();
+        }
+        
+        // تابع اعمال افکت اژیر پلیس
+        function applyPoliceSirenEffect(movingPolice) {
+            document.querySelectorAll('.cell.police-moving').forEach(cell => {
+                cell.classList.remove('police-moving');
+            });
+            
+            movingPolice.forEach(pos => {
+                const cell = document.querySelector(`.cell[data-x="${pos.x}"][data-y="${pos.y}"]`);
+                if (cell && cell.classList.contains('police')) {
+                    cell.classList.add('police-moving');
+                    
+                    setTimeout(() => {
+                        if (cell && cell.classList.contains('police-moving')) {
+                            cell.classList.remove('police-moving');
+                        }
+                    }, 500);
+                }
+            });
+        }
+        
+        // تابع بررسی حرکت معتبر برای پلیس
+        function isValidMove(police, newX, newY) {
+            if (newX < 0 || newX >= GameState.gridSize || newY < 0 || newY >= GameState.gridSize) {
+                return false;
+            }
+            
+            if (isWall({x: newX, y: newY})) {
+                return false;
+            }
+            
+            if (isTrap({x: newX, y: newY})) {
+                return false;
+            }
+            
+            for (let otherPolice of GameState.policePositions) {
+                if (otherPolice.id !== police.id && otherPolice.x === newX && otherPolice.y === newY) {
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        // تابع بررسی حرکت معتبر برای کارآگاه
+        function isValidDetectiveMove(newX, newY) {
+            if (newX < 0 || newX >= GameState.gridSize || newY < 0 || newY >= GameState.gridSize) {
+                return false;
+            }
+            
+            if (isWall({x: newX, y: newY})) {
+                return false;
+            }
+            
+            if (isTrap({x: newX, y: newY})) {
+                return false;
+            }
+            
+            if (isPolice({x: newX, y: newY})) {
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // تابع بررسی دیوار
+        function isWall(pos) {
+            for (let wall of GameState.walls) {
+                if (wall.x === pos.x && wall.y === pos.y) return true;
+            }
+            return false;
+        }
+        
+        // تابع بررسی پلیس
+        function isPolice(pos) {
+            for (let police of GameState.policePositions) {
+                if (police.x === pos.x && police.y === pos.y) return true;
+            }
+            return false;
+        }
+        
+        // تابع بررسی تله
+        function isTrap(pos) {
+            for (let trap of GameState.traps) {
+                if (trap.x === pos.x && trap.y === pos.y) return true;
+            }
+            return false;
+        }
+        
+        // تابع رندر صفحه بازی
+        function renderBoard() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            
+            // محاسبه اندازه سلول‌ها بر اساس اندازه صفحه
+            const maxBoardSize = Math.min(500, window.innerWidth - 60);
+            const cellSize = Math.max(35, Math.floor(maxBoardSize / GameState.gridSize));
+            
+            board.style.gridTemplateColumns = `repeat(${GameState.gridSize}, ${cellSize}px)`;
+            board.style.gridTemplateRows = `repeat(${GameState.gridSize}, ${cellSize}px)`;
+            
+            for (let y = 0; y < GameState.gridSize; y++) {
+                for (let x = 0; x < GameState.gridSize; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+                    
+                    const pos = {x, y};
+                    
+                    // بازیکن
+                    if (x === GameState.playerPos.x && y === GameState.playerPos.y) {
+                        const emoji = GameState.currentPhase === 'escape' ? GameState.chaseEmoji : GameState.selectedEmoji;
+                        cell.textContent = emoji;
+                        cell.classList.add(GameState.currentPhase === 'escape' ? 'thief' : 'player');
+                        if (GameState.activePowers.crackah.active) {
+                            cell.style.filter = 'opacity(0.7)';
+                        }
+                    }
+                    // پلیس
+                    else if (isPolice(pos)) {
+                        const police = GameState.policePositions.find(p => p.x === x && p.y === y);
+                        cell.textContent = police && police.isTrojan ? '🤠' : '👮';
+                        cell.classList.add('police');
+                    }
+                    // کارآگاه
+                    else if (GameState.detective && GameState.detective.x === x && GameState.detective.y === y) {
+                        cell.textContent = '🕵️';
+                        cell.classList.add('detective');
+                    }
+                    // گنج (فقط در مرحله جستجو نمایش داده می‌شود)
+                    else if (GameState.treasurePos && x === GameState.treasurePos.x && y === GameState.treasurePos.y) {
+                        cell.textContent = '💰';
+                        cell.classList.add('treasure');
+                    }
+                    // خروجی (فقط در مرحله فرار نمایش داده می‌شود)
+                    else if (GameState.exitPos && x === GameState.exitPos.x && y === GameState.exitPos.y && GameState.currentPhase === 'escape') {
+                        cell.textContent = '🚪';
+                        cell.classList.add('exit');
+                    }
+                    // دیوار
+                    else if (isWall(pos)) {
+                        cell.textContent = '🧱';
+                        cell.classList.add('wall');
+                    }
+                    // تله (همیشه قابل مشاهده)
+                    else if (isTrap(pos)) {
+                        cell.textContent = '💣';
+                        cell.classList.add('trap');
+                    }
+                    // خانه خالی
+                    else {
+                        cell.textContent = '⬜';
+                    }
+                    
+                    board.appendChild(cell);
+                }
+            }
+            
+            highlightAdjacentCells();
+        }
+        
+        // تابع هایلایت خانه‌های مجاور
+        function highlightAdjacentCells() {
+            document.querySelectorAll('.cell.highlight, .cell.highlight-danger').forEach(cell => {
+                cell.classList.remove('highlight', 'highlight-danger');
+            });
+            
+            const directions = [
+                {dx: 1, dy: 0},
+                {dx: -1, dy: 0},
+                {dx: 0, dy: 1},
+                {dx: 0, dy: -1}
+            ];
+            
+            const canBreakWalls = GameState.activePowers.wallBreaker;
+            
+            directions.forEach(dir => {
+                const newX = GameState.playerPos.x + dir.dx;
+                const newY = GameState.playerPos.y + dir.dy;
+                
+                if (newX >= 0 && newX < GameState.gridSize && 
+                    newY >= 0 && newY < GameState.gridSize) {
+                    
+                    const cell = document.querySelector(`.cell[data-x="${newX}"][data-y="${newY}"]`);
+                    if (cell && (!cell.classList.contains('wall') || canBreakWalls)) {
+                        if (GameState.currentPhase === 'escape') {
+                            cell.classList.add('highlight-danger');
+                        } else {
+                            cell.classList.add('highlight');
+                        }
+                    }
+                }
+            });
+        }
+        
+        // تابع حرکت بازیکن
+        function movePlayer(dx, dy) {
+            if (!GameState.gameActive || GameState.isPaused) return false;
+            
+            const newX = GameState.playerPos.x + dx;
+            const newY = GameState.playerPos.y + dy;
+            
+            // بررسی مرزها
+            if (newX < 0 || newX >= GameState.gridSize || newY < 0 || newY >= GameState.gridSize) {
+                return false;
+            }
+            
+            // بررسی دیوار (اگر دیوارشکن فعال نیست)
+            if (isWall({x: newX, y: newY}) && !GameState.activePowers.wallBreaker) {
+                showNotification('این یک دیوار است!', 'warning');
+                return false;
+            }
+            
+            // اگر دیوارشکن فعال است و روی دیوار حرکت می‌کند
+            if (isWall({x: newX, y: newY}) && GameState.activePowers.wallBreaker) {
+                GameState.walls = GameState.walls.filter(wall => 
+                    !(wall.x === newX && wall.y === newY));
+                
+                GameState.activePowers.wallBreaker = false;
+                updateActivePowers();
+                showNotification('دیوار شکسته شد!', 'warning');
+            }
+            
+            // حرکت
+            GameState.playerPos.x = newX;
+            GameState.playerPos.y = newY;
+            GameState.moves++;
+            
+            // کاهش حرکت‌های کراکاه
+            if (GameState.activePowers.crackah.active) {
+                GameState.activePowers.crackah.moves--;
+                if (GameState.activePowers.crackah.moves <= 0) {
+                    GameState.activePowers.crackah.active = false;
+                    showNotification('کراکاه شما تمام شد!', 'warning');
+                }
+                updateActivePowers();
+            }
+            
+            // بررسی رویدادها
+            checkEvents();
+            
+            // بررسی پایان حرکت‌ها
+            const maxMoves = GameState.levelConfig.moves;
+            if (GameState.moves >= maxMoves) {
+                endGame(false);
+                return true;
+            }
+            
+            updateDisplay();
+            renderBoard();
+            return true;
+        }
+        
+        // تابع بررسی رویدادها (رفع باگ اصلی)
+        function checkEvents() {
+            const pos = GameState.playerPos;
+            
+            // 1. بررسی گنج (رفع باگ: گنج حذف نمی‌شد)
+            if (GameState.currentPhase === 'search' && 
+                GameState.treasurePos && 
+                pos.x === GameState.treasurePos.x && pos.y === GameState.treasurePos.y) {
+                
+                GameState.score += 200;
+                GameState.currentPhase = 'escape';
+                GameState.isThief = true;
+                
+                // تولید خروجی
+                generateExit();
+                
+                // رفع باگ اصلی: حذف گنج از صفحه
+                GameState.treasurePos = null;
+                
+                updateDisplay();
+                renderBoard();
+                
+                showNotification('🎉 گنج پیدا شد! حالا باید فرار کنید!', 'success');
+                
+                // شروع حرکت دشمنان
+                startEnemyMovement();
+                return;
+            }
+            
+            // 2. بررسی خروجی
+            if (GameState.currentPhase === 'escape' && 
+                GameState.exitPos && 
+                pos.x === GameState.exitPos.x && pos.y === GameState.exitPos.y) {
+                
+                GameState.score += 100;
+                GameState.coins += GameState.levelConfig.coinReward;
+                
+                if (GameState.freeplay.active) {
+                    GameState.freeplay.stage++;
+                    showNotification(`✅ مرحله ${GameState.freeplay.stage - 1} تکمیل شد! +${GameState.levelConfig.coinReward}🪙`, 'success');
+                    setTimeout(() => {
+                        startGame();
+                    }, 1500);
+                } else {
+                    // ذخیره ستاره
+                    const stars = calculateStars();
+                    GameState.levelStars[GameState.level] = Math.max(
+                        GameState.levelStars[GameState.level] || 0,
+                        stars
+                    );
+                    
+                    // باز کردن مرحله بعدی
+                    if (GameState.level >= GameState.unlockedLevels) {
+                        GameState.unlockedLevels = Math.min(LEVELS.length, GameState.unlockedLevels + 1);
+                    }
+                    
+                    showNotification(`🎯 آفرین! مرحله ${GameState.level} تکمیل شد! +${GameState.levelConfig.coinReward}🪙`, 'success');
+                    
+                    if (GameState.level < LEVELS.length) {
+                        setTimeout(() => {
+                            GameState.level++;
+                            startGame();
+                        }, 2000);
+                    } else {
+                        setTimeout(() => {
+                            showNotification('🏆 تبریک! شما بازی را به پایان رساندید!', 'success');
+                            showLevelSelect();
+                        }, 2000);
+                    }
+                }
+                
+                saveProgress();
+                return;
+            }
+            
+            // 3. بررسی تله
+            if (isTrap(pos)) {
+                // فقط در فاز جستجو تله فعال می‌شود
+                if (GameState.currentPhase === 'search') {
+                    GameState.score = Math.max(0, GameState.score - 50);
+                    GameState.currentTime = Math.max(10, GameState.currentTime - 30);
+                    
+                    // حذف تله
+                    GameState.traps = GameState.traps.filter(trap => 
+                        !(trap.x === pos.x && trap.y === pos.y));
+                    
+                    updateDisplay();
+                    renderBoard();
+                    showNotification('💥 تله فعال شد! زمان و امتیاز شما کاهش یافت.', 'danger');
+                }
+            }
+            
+            // 4. رفع باگ: بررسی برخورد با پلیس
+            if (GameState.currentPhase === 'escape' && !GameState.activePowers.crackah.active) {
+                // بررسی برخورد با پلیس معمولی
+                for (let police of GameState.policePositions) {
+                    if (police.x === pos.x && police.y === pos.y && !police.isTrojan) {
+                        endGame(false);
+                        return;
+                    }
+                }
+                
+                // بررسی برخورد با کارآگاه
+                if (GameState.detective && 
+                    GameState.detective.x === pos.x && GameState.detective.y === pos.y) {
+                    endGame(false);
+                    return;
+                }
+            }
+            
+            // 5. اگر تله مخفی فعال است، بررسی قرار دادن تله
+            if (GameState.activePowers.hiddenTrap && GameState.currentPhase === 'escape') {
+                placeHiddenTrap();
+            }
+        }
+        
+        // تابع تولید خروجی (بهبود یافته)
+        function generateExit() {
+            const corners = [
+                {x: GameState.gridSize-1, y: GameState.gridSize-1},
+                {x: GameState.gridSize-1, y: 0},
+                {x: 0, y: GameState.gridSize-1},
+                {x: GameState.gridSize-1, y: Math.floor(GameState.gridSize/2)},
+                {x: Math.floor(GameState.gridSize/2), y: GameState.gridSize-1}
+            ];
+            
+            // اولویت‌بندی گوشه‌ها
+            for (let corner of corners) {
+                if (!isWall(corner) && !isPolice(corner) && !isTrap(corner)) {
+                    GameState.exitPos = corner;
+                    return;
+                }
+            }
+            
+            // اگر هیچ گوشه‌ای آزاد نبود، یک خانه تصادفی پیدا کن
+            let attempts = 0;
+            let exit;
+            do {
+                exit = {
+                    x: Math.floor(Math.random() * GameState.gridSize),
+                    y: Math.floor(Math.random() * GameState.gridSize)
+                };
+                attempts++;
+            } while (((exit.x === 0 && exit.y === 0) ||
+                    isWall(exit) ||
+                    isPolice(exit) ||
+                    isTrap(exit)) && attempts < 50);
+            
+            GameState.exitPos = exit;
+        }
+        
+        // تابع قرار دادن تله مخفی (بهبود یافته)
+        function placeHiddenTrap() {
+            // پیدا کردن نزدیک‌ترین پلیس غیرتروا
+            const nonTrojanPolice = GameState.policePositions.filter(p => !p.isTrojan);
+            if (nonTrojanPolice.length === 0) return;
+            
+            const police = nonTrojanPolice[0];
+            const directions = [
+                {dx: 1, dy: 0},
+                {dx: -1, dy: 0},
+                {dx: 0, dy: 1},
+                {dx: 0, dy: -1},
+                {dx: 1, dy: 1},
+                {dx: -1, dy: -1},
+                {dx: 1, dy: -1},
+                {dx: -1, dy: 1}
+            ];
+            
+            // اولویت: خانه‌های خالی مجاور
+            for (let dir of directions) {
+                const newX = police.x + dir.dx;
+                const newY = police.y + dir.dy;
+                
+                if (newX >= 0 && newX < GameState.gridSize && 
+                    newY >= 0 && newY < GameState.gridSize &&
+                    !isWall({x: newX, y: newY}) &&
+                    !isTrap({x: newX, y: newY}) &&
+                    !isPolice({x: newX, y: newY}) &&
+                    !(GameState.detective && GameState.detective.x === newX && GameState.detective.y === newY)) {
+                    
+                    GameState.traps.push({x: newX, y: newY});
+                    GameState.activePowers.hiddenTrap = false;
+                    updateActivePowers();
+                    showNotification('تله مخفی در مسیر پلیس قرار داده شد!', 'success');
+                    return;
+                }
+            }
+            
+            // اگر جایی پیدا نشد، غیرفعال کن
+            GameState.activePowers.hiddenTrap = false;
+            updateActivePowers();
+        }
+        
+        // تابع محاسبه ستاره‌ها
+        function calculateStars() {
+            const timePercent = GameState.currentTime / GameState.gameTime;
+            const movesPercent = GameState.moves / GameState.levelConfig.moves;
+            
+            if (timePercent > 0.7 && movesPercent < 0.7) return 3;
+            if (timePercent > 0.5 && movesPercent < 0.8) return 2;
+            return 1;
+        }
+        
+        // تابع آپدیت نمایش
+        function updateDisplay() {
+            document.getElementById('currentLevel').textContent = GameState.freeplay.active ? 
+                GameState.freeplay.stage : GameState.level;
+            document.getElementById('currentScore').textContent = GameState.score;
+            
+            document.getElementById('movesLeft').textContent = GameState.levelConfig.moves - GameState.moves;
+            document.getElementById('coinCount').textContent = GameState.coins;
+            document.getElementById('enemyCount').textContent = GameState.policePositions.length + (GameState.detective ? 1 : 0);
+            
+            if (GameState.freeplay.active) {
+                document.getElementById('playerNameDisplay').textContent = 
+                    `${GameState.playerName} (مرحله ${GameState.freeplay.stage})`;
+            } else {
+                document.getElementById('playerNameDisplay').textContent = GameState.playerName;
+            }
+            
+            // آپدیت فاز
+            if (GameState.currentPhase === 'search') {
+                document.getElementById('phaseTitle').textContent = '🔍 جستجو';
+                document.getElementById('phaseDesc').textContent = 'گنج را پیدا کنید';
+                document.getElementById('gamePhase').style.background = 'rgba(78, 205, 196, 0.2)';
+                document.getElementById('gamePhase').style.borderColor = 'var(--secondary)';
+            } else {
+                document.getElementById('phaseTitle').textContent = '🏃 فرار';
+                document.getElementById('phaseDesc').textContent = 'به خروجی برسید!';
+                document.getElementById('gamePhase').style.background = 'rgba(157, 78, 221, 0.2)';
+                document.getElementById('gamePhase').style.borderColor = 'var(--escape)';
+            }
+            
+            // آپدیت تایمر
+            const minutes = Math.floor(GameState.currentTime / 60);
+            const seconds = GameState.currentTime % 60;
+            const timerElement = document.getElementById('gameTimer');
+            timerElement.textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // هشدار زمان کم
+            if (GameState.currentTime <= 30) {
+                timerElement.style.color = 'var(--danger)';
+                timerElement.style.textShadow = '0 0 15px rgba(239, 71, 111, 0.5)';
+            } else {
+                timerElement.style.color = 'var(--accent)';
+                timerElement.style.textShadow = '0 0 15px rgba(255, 209, 102, 0.5)';
+            }
+            
+            // آپدیت آواتر
+            const avatarEmoji = GameState.currentPhase === 'escape' ? GameState.chaseEmoji : GameState.selectedEmoji;
+            document.getElementById('playerAvatar').textContent = avatarEmoji;
+            
+            // آپدیت فروشگاه
+            if (document.getElementById('shopCoinCount')) {
+                document.getElementById('shopCoinCount').textContent = GameState.coins;
+            }
+        }
+        
+        // تابع آپدیت قدرت‌های فعال
+        function updateActivePowers() {
+            const activePowersDiv = document.getElementById('activePowers');
+            if (!activePowersDiv) return;
+            
+            activePowersDiv.innerHTML = '';
+            
+            let hasActivePower = false;
+            
+            // کراکاه
+            if (GameState.activePowers.crackah.active) {
+                hasActivePower = true;
+                const powerDiv = document.createElement('div');
+                powerDiv.className = 'active-power';
+                powerDiv.innerHTML = `👻 کراکاه: ${GameState.activePowers.crackah.moves} حرکت`;
+                activePowersDiv.appendChild(powerDiv);
+            }
+            
+            // سایر قدرت‌ها
+            if (GameState.activePowers.wallBreaker) {
+                hasActivePower = true;
+                const powerDiv = document.createElement('div');
+                powerDiv.className = 'active-power';
+                powerDiv.innerHTML = `⛏️ دیوارشکن`;
+                activePowersDiv.appendChild(powerDiv);
+            }
+            
+            if (GameState.activePowers.eagleEye) {
+                hasActivePower = true;
+                const powerDiv = document.createElement('div');
+                powerDiv.className = 'active-power';
+                powerDiv.innerHTML = `👁️ چشم عقاب`;
+                activePowersDiv.appendChild(powerDiv);
+            }
+            
+            if (GameState.activePowers.trojanHorse) {
+                hasActivePower = true;
+                const powerDiv = document.createElement('div');
+                powerDiv.className = 'active-power';
+                powerDiv.innerHTML = `🐎 اسب تروا`;
+                activePowersDiv.appendChild(powerDiv);
+            }
+            
+            if (GameState.activePowers.hiddenTrap) {
+                hasActivePower = true;
+                const powerDiv = document.createElement('div');
+                powerDiv.className = 'active-power';
+                powerDiv.innerHTML = `🕳️ تله مخفی`;
+                activePowersDiv.appendChild(powerDiv);
+            }
+            
+            activePowersDiv.style.display = hasActivePower ? 'flex' : 'none';
+        }
+        
+        // تابع شروع تایمر
+        function startGameTimer() {
+            if (GameState.gameTimer) clearInterval(GameState.gameTimer);
+            
+            GameState.gameTimer = setInterval(() => {
+                if (GameState.gameActive && !GameState.isPaused) {
+                    GameState.currentTime--;
+                    
+                    if (GameState.currentTime <= 0) {
+                        endGame(false);
+                    }
+                    
+                    updateDisplay();
+                }
+            }, 1000);
+        }
+        
+        // تابع شروع بازی
+        function startGame() {
+            GameState.gameActive = true;
+            GameState.isPaused = false;
+            
+            generateGameWorld();
+            renderBoard();
+            updateDisplay();
+            startGameTimer();
+        }
+        
+        // تابع پایان بازی (بهبود یافته)
+        function endGame(success) {
+            GameState.gameActive = false;
+            
+            // متوقف کردن تایمرها
+            if (GameState.gameTimer) {
+                clearInterval(GameState.gameTimer);
+                GameState.gameTimer = null;
+            }
+            
+            if (GameState.policeMoveTimer) {
+                clearInterval(GameState.policeMoveTimer);
+                GameState.policeMoveTimer = null;
+            }
+            
+            if (GameState.detectiveMoveTimer) {
+                clearInterval(GameState.detectiveMoveTimer);
+                GameState.detectiveMoveTimer = null;
+            }
+            
+            // ریست قدرت‌های فعال
+            GameState.activePowers = {
+                crackah: {active: false, moves: 0},
+                wallBreaker: false,
+                eagleEye: false,
+                trojanHorse: false,
+                hiddenTrap: false
+            };
+            updateActivePowers();
+            
+            if (success) {
+                showNotification(`🎉 پیروزی! امتیاز: ${GameState.score}`, 'success');
+            } else {
+                let message = 'بازی تمام شد!';
+                if (GameState.currentTime <= 0) {
+                    message = '⏰ زمان شما به پایان رسید!';
+                } else if (GameState.moves >= GameState.levelConfig.moves) {
+                    message = 'حرکت‌های شما تمام شد!';
+                } else {
+                    message = 'دستگیر شدید!';
+                }
+                
+                showNotification(`${message} امتیاز: ${GameState.score}`, 'danger');
+                
+                // در حالت تک‌نفره، به منوی مراحل برگرد
+                if (!GameState.freeplay.active) {
+                    setTimeout(() => {
+                        if (confirm(`امتیاز شما: ${GameState.score}\nمی‌خواهید دوباره همین مرحله را بازی کنید؟`)) {
+                            startGame();
+                        } else {
+                            showLevelSelect();
+                        }
+                    }, 2000);
+                } else {
+                    // در حالت آزاد، ریست کن
+                    setTimeout(() => {
+                        if (confirm(`امتیاز شما: ${GameState.score}\nمی‌خواهید دوباره شروع کنید؟`)) {
+                            GameState.freeplay.stage = 1;
+                            startGame();
+                        } else {
+                            showMainMenu();
+                        }
+                    }, 2000);
+                }
+            }
+            
+            saveProgress();
+        }
+        
+        // تابع نمایش منوی اصلی
+        function showMainMenu() {
+            document.getElementById('gameContainer').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'flex';
+            GameState.gameActive = false;
+        }
+        
+        // تابع نمایش منوی مراحل
+        function showLevelSelect() {
+            document.getElementById('gameContainer').style.display = 'none';
+            document.getElementById('levelsModal').style.display = 'flex';
+            renderLevelSelect();
+            GameState.gameActive = false;
+        }
+        
+        // تابع نمایش اطلاعیه
+        function showNotification(message, type = 'info') {
+            const popup = document.getElementById('notificationPopup');
+            popup.textContent = message;
+            
+            switch(type) {
+                case 'success':
+                    popup.style.borderRightColor = 'var(--success)';
+                    popup.style.background = 'rgba(6, 214, 160, 0.2)';
+                    break;
+                case 'danger':
+                    popup.style.borderRightColor = 'var(--danger)';
+                    popup.style.background = 'rgba(239, 71, 111, 0.2)';
+                    break;
+                case 'warning':
+                    popup.style.borderRightColor = 'var(--accent)';
+                    popup.style.background = 'rgba(255, 209, 102, 0.2)';
+                    break;
+                default:
+                    popup.style.borderRightColor = 'var(--secondary)';
+                    popup.style.background = 'rgba(78, 205, 196, 0.2)';
+            }
+            
+            popup.style.display = 'block';
+            
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 3000);
+        }
+        
+        // ==================== سیستم ذخیره و بارگذاری ====================
+        function saveProgress() {
+            try {
+                const progress = {
+                    unlockedLevels: GameState.unlockedLevels,
+                    levelStars: GameState.levelStars,
+                    coins: GameState.coins,
+                    freeplayHighScore: GameState.freeplay.highScore,
+                    playerName: GameState.playerName,
+                    selectedEmoji: GameState.selectedEmoji,
+                    chaseEmoji: GameState.chaseEmoji,
+                    ownedEmojis: GameState.ownedEmojis,
+                    ownedChaseEmojis: GameState.ownedChaseEmojis
+                };
+                localStorage.setItem('treasureGameProgress', JSON.stringify(progress));
+            } catch (e) {
+                console.log('خطا در ذخیره پیشرفت');
+            }
+        }
+        
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem('treasureGameProgress');
+                if (saved) {
+                    const progress = JSON.parse(saved);
+                    GameState.unlockedLevels = progress.unlockedLevels || 1;
+                    GameState.levelStars = progress.levelStars || {};
+                    GameState.coins = progress.coins || 100;
+                    GameState.freeplay.highScore = progress.freeplayHighScore || 0;
+                    GameState.playerName = progress.playerName || 'ماجراجو';
+                    GameState.selectedEmoji = progress.selectedEmoji || '🧔';
+                    GameState.chaseEmoji = progress.chaseEmoji || '🦹';
+                    GameState.ownedEmojis = progress.ownedEmojis || ['🧔', '👩'];
+                    GameState.ownedChaseEmojis = progress.ownedChaseEmojis || ['🦹'];
+                }
+            } catch (e) {
+                console.log('خطا در بارگذاری پیشرفت');
+            }
+        }
+        
+        // ==================== فروشگاه ====================
+        function renderShop() {
+            renderEmojiShop();
+            renderChaseEmojiShop();
+            renderPowersShop();
+            
+            document.getElementById('shopCoinCount').textContent = GameState.coins;
+        }
+        
+        // تابع رندر ایموجی‌های اصلی
+        function renderEmojiShop() {
+            const emojisGrid = document.getElementById('emojisGrid');
+            if (!emojisGrid) return;
+            
+            emojisGrid.innerHTML = '';
+            
+            EMOJIS.forEach(emoji => {
+                const emojiItem = document.createElement('div');
+                emojiItem.className = 'shop-item';
+                
+                const isOwned = GameState.ownedEmojis.includes(emoji.emoji);
+                const isSelected = GameState.selectedEmoji === emoji.emoji;
+                
+                if (isOwned) {
+                    emojiItem.classList.add('owned');
+                    if (isSelected) {
+                        emojiItem.classList.add('selected');
+                    }
+                } else if (GameState.coins < emoji.price) {
+                    emojiItem.classList.add('locked');
+                }
+                
+                emojiItem.innerHTML = `
+                    <div class="item-icon">${emoji.emoji}</div>
+                    <div class="item-name">${emoji.name}</div>
+                    ${isOwned ? 
+                        '<div class="owned-badge">✓</div>' : 
+                        `<div class="item-price">${emoji.price} 🪙</div>`
+                    }
+                `;
+                
+                if (isOwned) {
+                    emojiItem.onclick = () => {
+                        selectEmoji(emoji.emoji);
+                        document.querySelectorAll('#emojisGrid .shop-item').forEach(item => {
+                            item.classList.remove('selected');
+                        });
+                        emojiItem.classList.add('selected');
+                    };
+                } else if (GameState.coins >= emoji.price) {
+                    emojiItem.onclick = () => {
+                        buyEmoji(emoji);
+                    };
+                }
+                
+                emojisGrid.appendChild(emojiItem);
+            });
+        }
+        
+        // تابع رندر ایموجی‌های تعقیب
+        function renderChaseEmojiShop() {
+            const chaseEmojisGrid = document.getElementById('chaseEmojisGrid');
+            if (!chaseEmojisGrid) return;
+            
+            chaseEmojisGrid.innerHTML = '';
+            
+            CHASE_EMOJIS.forEach(emoji => {
+                const emojiItem = document.createElement('div');
+                emojiItem.className = 'shop-item';
+                
+                const isOwned = GameState.ownedChaseEmojis.includes(emoji.emoji);
+                const isSelected = GameState.chaseEmoji === emoji.emoji;
+                
+                if (isOwned) {
+                    emojiItem.classList.add('owned');
+                    if (isSelected) {
+                        emojiItem.classList.add('selected');
+                    }
+                } else if (GameState.coins < emoji.price) {
+                    emojiItem.classList.add('locked');
+                }
+                
+                emojiItem.innerHTML = `
+                    <div class="item-icon">${emoji.emoji}</div>
+                    <div class="item-name">${emoji.name}</div>
+                    <div class="item-desc">حالت تعقیب</div>
+                    ${isOwned ? 
+                        '<div class="owned-badge">✓</div>' : 
+                        `<div class="item-price">${emoji.price} 🪙</div>`
+                    }
+                `;
+                
+                if (isOwned) {
+                    emojiItem.onclick = () => {
+                        selectChaseEmoji(emoji.emoji);
+                        document.querySelectorAll('#chaseEmojisGrid .shop-item').forEach(item => {
+                            item.classList.remove('selected');
+                        });
+                        emojiItem.classList.add('selected');
+                    };
+                } else if (GameState.coins >= emoji.price) {
+                    emojiItem.onclick = () => {
+                        buyChaseEmoji(emoji);
+                    };
+                }
+                
+                chaseEmojisGrid.appendChild(emojiItem);
+            });
+        }
+        
+        // تابع رندر قدرت‌ها
+        function renderPowersShop() {
+            const powersGrid = document.getElementById('powersGrid');
+            if (!powersGrid) return;
+            
+            powersGrid.innerHTML = '';
+            
+            POWERS.forEach(power => {
+                const powerItem = document.createElement('div');
+                powerItem.className = 'shop-item';
+                powerItem.style.borderColor = power.color;
+                
+                const isActive = power.id === 'crackah' ? 
+                    GameState.activePowers.crackah.active : 
+                    GameState.activePowers[power.id];
+                const canAfford = GameState.coins >= power.price;
+                
+                if (isActive) {
+                    powerItem.classList.add('selected');
+                } else if (!canAfford) {
+                    powerItem.classList.add('locked');
+                }
+                
+                powerItem.innerHTML = `
+                    <div class="item-icon">${power.emoji}</div>
+                    <div class="item-name">${power.name}</div>
+                    <div class="item-desc">${power.desc}</div>
+                    <div class="item-price">${power.price} 🪙</div>
+                `;
+                
+                if (isActive) {
+                    powerItem.innerHTML += '<div class="owned-badge">فعال</div>';
+                } else if (canAfford) {
+                    powerItem.onclick = () => {
+                        buyPower(power);
+                    };
+                }
+                
+                powersGrid.appendChild(powerItem);
+            });
+        }
+        
+        // تابع خرید ایموجی اصلی
+        function buyEmoji(emoji) {
+            if (GameState.coins < emoji.price) {
+                showNotification(`سکه کافی ندارید! نیاز: ${emoji.price} 🪙`, 'danger');
+                return;
+            }
+            
+            GameState.coins -= emoji.price;
+            GameState.ownedEmojis.push(emoji.emoji);
+            selectEmoji(emoji.emoji);
+            
+            showNotification(`ایموجی ${emoji.name} خریداری شد!`, 'success');
+            renderShop();
+            updateDisplay();
+            saveProgress();
+        }
+        
+        // تابع خرید ایموجی تعقیب
+        function buyChaseEmoji(emoji) {
+            if (GameState.coins < emoji.price) {
+                showNotification(`سکه کافی ندارید! نیاز: ${emoji.price} 🪙`, 'danger');
+                return;
+            }
+            
+            GameState.coins -= emoji.price;
+            GameState.ownedChaseEmojis.push(emoji.emoji);
+            selectChaseEmoji(emoji.emoji);
+            
+            showNotification(`ایموجی ${emoji.name} خریداری شد!`, 'success');
+            renderShop();
+            updateDisplay();
+            saveProgress();
+        }
+        
+        // تابع خرید قدرت (رفع باگ قدرت تروا)
+        function buyPower(power) {
+            if (GameState.coins < power.price) {
+                showNotification(`سکه کافی ندارید! نیاز: ${power.price} 🪙`, 'danger');
+                return;
+            }
+            
+            // بررسی امکان استفاده از قدرت
+            if (power.id === 'trojanHorse') {
+                if (GameState.policePositions.length === 0) {
+                    showNotification('پلیسی برای تبدیل وجود ندارد!', 'warning');
+                    return;
+                }
+                
+                // پیدا کردن اولین پلیس غیرتروا
+                const police = GameState.policePositions.find(p => !p.isTrojan);
+                if (!police) {
+                    showNotification('همه پلیس‌ها قبلاً تبدیل شده‌اند!', 'warning');
+                    return;
+                }
+            }
+            
+            GameState.coins -= power.price;
+            
+            if (power.id === 'crackah') {
+                GameState.activePowers.crackah = {active: true, moves: 5};
+                showNotification(`قدرت ${power.name} فعال شد! برای ۵ حرکت مخفی هستید.`, 'success');
+            } else if (power.id === 'trojanHorse') {
+                const police = GameState.policePositions.find(p => !p.isTrojan);
+                if (police) {
+                    police.isTrojan = true;
+                    GameState.activePowers.trojanHorse = true;
+                    showNotification('یک پلیس به خدمت شما درآمد!', 'success');
+                }
+            } else {
+                GameState.activePowers[power.id] = true;
+                showNotification(`قدرت ${power.name} فعال شد!`, 'success');
+            }
+            
+            renderShop();
+            updateDisplay();
+            updateActivePowers();
+            renderBoard();
+            
+            document.getElementById('shopModal').style.display = 'none';
+        }
+        
+        // تابع انتخاب ایموجی اصلی
+        function selectEmoji(emoji) {
+            GameState.selectedEmoji = emoji;
+            document.getElementById('playerAvatar').textContent = emoji;
+            saveProgress();
+        }
+        
+        // تابع انتخاب ایموجی تعقیب
+        function selectChaseEmoji(emoji) {
+            GameState.chaseEmoji = emoji;
+            saveProgress();
+        }
+        
+        // ==================== منوی مراحل ====================
+        function renderLevelSelect() {
+            const levelsGrid = document.getElementById('levelsGrid');
+            if (!levelsGrid) return;
+            
+            levelsGrid.innerHTML = '';
+            
+            LEVELS.forEach((level, index) => {
+                const levelNum = index + 1;
+                const levelBtn = document.createElement('button');
+                levelBtn.style.cssText = `
+                    background: rgba(255,255,255,0.1);
+                    border: 2px solid rgba(255,255,255,0.2);
+                    border-radius: 10px;
+                    padding: 15px 5px;
+                    color: white;
+                    font-size: 14px;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                    text-align: center;
+                    min-height: 70px;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    position: relative;
+                `;
+                
+                const isUnlocked = levelNum <= GameState.unlockedLevels;
+                const isCurrent = levelNum === GameState.level;
+                const stars = GameState.levelStars[levelNum] || 0;
+                
+                if (isUnlocked) {
+                    levelBtn.style.borderColor = 'var(--success)';
+                    levelBtn.style.background = 'rgba(6, 214, 160, 0.15)';
+                    
+                    if (isCurrent) {
+                        levelBtn.style.borderColor = 'var(--accent)';
+                        levelBtn.style.background = 'rgba(255, 209, 102, 0.25)';
+                        levelBtn.style.boxShadow = '0 0 15px rgba(255, 209, 102, 0.3)';
+                    }
+                    
+                    levelBtn.onclick = () => {
+                        GameState.level = levelNum;
+                        GameState.freeplay.active = false;
+                        document.getElementById('levelsModal').style.display = 'none';
+                        document.getElementById('gameContainer').style.display = 'block';
+                        startGame();
+                    };
+                    
+                    levelBtn.onmouseenter = function() {
+                        this.style.transform = 'translateY(-3px)';
+                        this.style.boxShadow = '0 8px 15px rgba(6, 214, 160, 0.3)';
+                    };
+                    
+                    levelBtn.onmouseleave = function() {
+                        this.style.transform = 'translateY(0)';
+                        this.style.boxShadow = isCurrent ? '0 0 15px rgba(255, 209, 102, 0.3)' : 'none';
+                    };
+                } else {
+                    levelBtn.style.opacity = '0.5';
+                    levelBtn.style.cursor = 'not-allowed';
+                }
+                
+                let difficultyColor = '';
+                switch(level.difficulty) {
+                    case 'easy':
+                        difficultyColor = 'var(--success)';
+                        break;
+                    case 'medium':
+                        difficultyColor = 'var(--accent)';
+                        break;
+                    case 'hard':
+                        difficultyColor = 'var(--primary)';
+                        break;
+                }
+                
+                levelBtn.innerHTML = `
+                    ${stars > 0 ? `
+                        <div style="position: absolute; top: 5px; left: 5px; display: flex; gap: 2px;">
+                            ${Array.from({length: stars}).map(() => '<span style="color: var(--star); font-size: 10px;">★</span>').join('')}
+                        </div>
+                    ` : ''}
+                    <div style="font-size: 18px; font-weight: bold;">${levelNum}</div>
+                    <div style="font-size: 10px; margin-top: 3px;">${level.gridSize}×${level.gridSize}</div>
+                    <div style="font-size: 9px; margin-top: 5px; padding: 2px 6px; border-radius: 8px; background: ${difficultyColor + '30'}; color: ${difficultyColor}">
+                        ${level.difficulty === 'easy' ? 'آسان' : level.difficulty === 'medium' ? 'متوسط' : 'سخت'}
+                    </div>
+                `;
+                
+                levelsGrid.appendChild(levelBtn);
+            });
+        }
+        
+        // ==================== مدیریت رویدادها ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // بارگذاری پیشرفت
+            loadProgress();
+            
+            // دکمه‌های منوی اصلی
+            document.getElementById('singlePlayerBtn').addEventListener('click', function() {
+                document.getElementById('playerSetup').style.display = 'block';
+                GameState.gameMode = 'single';
+            });
+            
+            document.getElementById('freePlayBtn').addEventListener('click', function() {
+                document.getElementById('playerSetup').style.display = 'block';
+                GameState.gameMode = 'free';
+            });
+            
+            document.getElementById('shopBtn').addEventListener('click', function() {
+                renderShop();
+                document.getElementById('shopModal').style.display = 'flex';
+            });
+            
+            document.getElementById('helpBtn').addEventListener('click', function() {
+                document.getElementById('helpModal').style.display = 'flex';
+            });
+            
+            // شروع بازی
+            document.getElementById('startGameBtn').addEventListener('click', function() {
+                const name = document.getElementById('playerName').value.trim() || 'ماجراجو';
+                GameState.playerName = name;
+                
+                if (GameState.gameMode === 'single') {
+                    GameState.freeplay.active = false;
+                    document.getElementById('startScreen').style.display = 'none';
+                    document.getElementById('gameContainer').style.display = 'block';
+                    startGame();
+                } else if (GameState.gameMode === 'free') {
+                    GameState.freeplay.active = true;
+                    GameState.freeplay.stage = 1;
+                    document.getElementById('startScreen').style.display = 'none';
+                    document.getElementById('gameContainer').style.display = 'block';
+                    startGame();
+                }
+                
+                saveProgress();
+            });
+            
+            // دکمه‌های منوی بازی
+            document.getElementById('gameTelegramBtn').addEventListener('click', function() {
+                window.open('https://t.me/koygame_bot', '_blank');
+            });
+            
+            document.getElementById('gameShopBtn').addEventListener('click', function() {
+                renderShop();
+                document.getElementById('shopModal').style.display = 'flex';
+            });
+            
+            document.getElementById('gameLevelsBtn').addEventListener('click', function() {
+                if (GameState.gameActive) {
+                    GameState.isPaused = true;
+                    document.getElementById('pauseBtn').innerHTML = '<i class="fas fa-play"></i><span>ادامه</span>';
+                }
+                showLevelSelect();
+            });
+            
+            document.getElementById('gameBackBtn').addEventListener('click', function() {
+                if (GameState.gameActive && confirm('آیا می‌خواهید به منوی اصلی بازگردید؟')) {
+                    showMainMenu();
+                } else if (!GameState.gameActive) {
+                    showMainMenu();
+                }
+            });
+            
+            // دکمه‌های کنترل بازی
+            document.getElementById('hintBtn').addEventListener('click', function() {
+                if (!GameState.gameActive || GameState.isPaused) return;
+                
+                if (GameState.coins >= 10) {
+                    GameState.coins -= 10;
+                    
+                    let hint = '';
+                    if (GameState.currentPhase === 'search' && GameState.treasurePos) {
+                        const distX = Math.abs(GameState.treasurePos.x - GameState.playerPos.x);
+                        const distY = Math.abs(GameState.treasurePos.y - GameState.playerPos.y);
+                        hint = `گنج ${distX + distY} خانه فاصله دارد`;
+                        
+                        if (distX > distY) {
+                            hint += `. گنج بیشتر ${GameState.treasurePos.x > GameState.playerPos.x ? 'راست' : 'چپ'} است`;
+                        } else {
+                            hint += `. گنج بیشتر ${GameState.treasurePos.y > GameState.playerPos.y ? 'پایین' : 'بالا'} است`;
+                        }
+                    } else if (GameState.currentPhase === 'escape' && GameState.exitPos) {
+                        const distX = Math.abs(GameState.exitPos.x - GameState.playerPos.x);
+                        const distY = Math.abs(GameState.exitPos.y - GameState.playerPos.y);
+                        hint = `خروجی ${distX + distY} خانه فاصله دارد`;
+                        
+                        if (distX > distY) {
+                            hint += `. خروجی ${GameState.exitPos.x > GameState.playerPos.x ? 'راست' : 'چپ'} است`;
+                        } else {
+                            hint += `. خروجی ${GameState.exitPos.y > GameState.playerPos.y ? 'پایین' : 'بالا'} است`;
+                        }
+                    } else {
+                        hint = 'به جستجو ادامه دهید';
+                    }
+                    
+                    showNotification(`💡 نکته: ${hint}`, 'info');
+                    updateDisplay();
+                } else {
+                    showNotification('سکه کافی ندارید!', 'danger');
+                }
+            });
+            
+            document.getElementById('powerBtn').addEventListener('click', function() {
+                if (!GameState.gameActive || GameState.isPaused) return;
+                
+                if (GameState.coins >= 50) {
+                    GameState.coins -= 50;
+                    GameState.currentTime += 30;
+                    updateDisplay();
+                    showNotification('⚡ ۳۰ ثانیه زمان اضافه شد!', 'success');
+                } else {
+                    showNotification('سکه کافی ندارید!', 'danger');
+                }
+            });
+            
+            document.getElementById('pauseBtn').addEventListener('click', function() {
+                if (!GameState.gameActive) return;
+                
+                GameState.isPaused = !GameState.isPaused;
+                const btn = document.getElementById('pauseBtn');
+                
+                if (GameState.isPaused) {
+                    btn.innerHTML = '<i class="fas fa-play"></i><span>ادامه</span>';
+                } else {
+                    btn.innerHTML = '<i class="fas fa-pause"></i><span>مکث</span>';
+                }
+            });
+            
+            document.getElementById('restartBtn').addEventListener('click', function() {
+                if (confirm('آیا می‌خواهید این مرحله را از نو شروع کنید؟')) {
+                    startGame();
+                }
+            });
+            
+            // بستن مودال‌ها
+            document.getElementById('closeShopModal').addEventListener('click', function() {
+                document.getElementById('shopModal').style.display = 'none';
+            });
+            
+            document.getElementById('closeHelpModal').addEventListener('click', function() {
+                document.getElementById('helpModal').style.display = 'none';
+            });
+            
+            document.getElementById('closeLevelsModal').addEventListener('click', function() {
+                document.getElementById('levelsModal').style.display = 'none';
+            });
+            
+            document.getElementById('backToGameBtn').addEventListener('click', function() {
+                document.getElementById('levelsModal').style.display = 'none';
+            });
+            
+            // کنترل با صفحه‌کلید
+            document.addEventListener('keydown', function(e) {
+                if (!GameState.gameActive || GameState.isPaused) return;
+                
+                let dx = 0, dy = 0;
+                
+                switch(e.key.toLowerCase()) {
+                    case 'w':
+                    case 'arrowup':
+                        dy = -1;
+                        break;
+                    case 's':
+                    case 'arrowdown':
+                        dy = 1;
+                        break;
+                    case 'a':
+                    case 'arrowleft':
+                        dx = -1;
+                        break;
+                    case 'd':
+                    case 'arrowright':
+                        dx = 1;
+                        break;
+                    case ' ':
+                        e.preventDefault();
+                        GameState.isPaused = !GameState.isPaused;
+                        const btn = document.getElementById('pauseBtn');
+                        if (GameState.isPaused) {
+                            btn.innerHTML = '<i class="fas fa-play"></i><span>ادامه</span>';
+                        } else {
+                            btn.innerHTML = '<i class="fas fa-pause"></i><span>مکث</span>';
+                        }
+                        return;
+                    case 'h':
+                        document.getElementById('hintBtn').click();
+                        return;
+                }
+                
+                if (dx !== 0 || dy !== 0) {
+                    e.preventDefault();
+                    movePlayer(dx, dy);
+                }
+            });
+            
+            // کنترل با کلیک (بهبود یافته)
+            document.addEventListener('click', function(e) {
+                const cell = e.target.closest('.cell');
+                if (!cell) return;
+                if (!GameState.gameActive || GameState.isPaused) return;
+                
+                const x = parseInt(cell.dataset.x);
+                const y = parseInt(cell.dataset.y);
+                
+                const dx = x - GameState.playerPos.x;
+                const dy = y - GameState.playerPos.y;
+                
+                // فقط حرکت به خانه‌های مجاور و قابل دسترس
+                if ((Math.abs(dx) === 1 && dy === 0) || (Math.abs(dy) === 1 && dx === 0)) {
+                    movePlayer(dx, dy);
+                } else if (dx !== 0 || dy !== 0) {
+                    // اگر کلیک دورتر بود، پیام بده
+                    if (GameState.currentPhase === 'search') {
+                        showNotification('فقط می‌توانید به خانه‌های مجاور حرکت کنید!', 'info');
+                    }
+                }
+            });
+            
+            // بستن مودال با کلیک بیرون
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+            
+            // ذخیره پیشرفت هنگام خروج
+            window.addEventListener('beforeunload', saveProgress);
+            
+            // اولویت‌بندی ایموجی انتخاب شده
+            if (GameState.selectedEmoji) {
+                document.getElementById('playerAvatar').textContent = GameState.selectedEmoji;
+            }
+        });
+    </script>
+</body>
+</html>
